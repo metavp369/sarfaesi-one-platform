@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - services/*
+  - packages/*
+  - database
+
+onlyBuiltDependencies:
+  - esbuild
+  - '@swc/core'
+  - sharp
+  - unrs-resolver
