@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+@import '@sarfaesi/design-tokens/theme.css';
+@source '../../../packages/ui/src';
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-background font-sans text-text antialiased;
+}

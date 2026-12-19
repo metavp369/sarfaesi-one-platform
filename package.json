@@ -1,0 +1,31 @@
+{
+  "name": "sarfaesi-one-platform",
+  "private": true,
+  "description": "SARFAESI ONE — India's Distressed Asset Intelligence Network. Monorepo for web, admin, mobile and API.",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --parallel",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:integration": "turbo run test:integration --concurrency=1",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:migrate": "pnpm --filter @sarfaesi/database migrate",
+    "db:status": "pnpm --filter @sarfaesi/database status",
+    "db:seed": "pnpm --filter @sarfaesi/database seed"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.17",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}

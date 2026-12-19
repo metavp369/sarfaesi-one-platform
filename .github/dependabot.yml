@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    ignore:
+      # Pinned to 6.x until typescript-eslint and eslint-config-next support TypeScript 7.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      # Tracks the Node 22 runtime in .nvmrc; bump together with Node.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+    groups:
+      nestjs:
+        patterns: ['@nestjs/*']
+      next-react:
+        patterns: ['next', 'react', 'react-dom', 'eslint-config-next', '@types/react*']
+      tooling:
+        patterns: ['eslint*', 'typescript*', 'prettier', 'turbo', 'vitest', 'tsup', '@types/*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: /docker/postgres
+    schedule:
+      interval: weekly
