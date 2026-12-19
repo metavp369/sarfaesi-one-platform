@@ -1,0 +1,7 @@
+@import 'tailwindcss';
+@import '@sarfaesi/design-tokens/theme.css';
+@source '../../../packages/ui/src';
+
+body {
+  @apply bg-surface font-sans text-text antialiased;
+}
