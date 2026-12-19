@@ -1,0 +1,47 @@
+# Local development stack. Usage: docker compose up -d, then see README "Getting started".
+name: sarfaesi-one
+
+services:
+  postgres:
+    build: ./docker/postgres
+    image: sarfaesi-one/postgres:16-postgis-pgvector
+    environment:
+      POSTGRES_DB: sarfaesi_one
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d sarfaesi_one']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '6379:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # S3-compatible object storage for document work in later phases.
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: sarfaesi
+      MINIO_ROOT_PASSWORD: sarfaesi-dev-only
+    ports:
+      - '9000:9000'
+      - '9001:9001'
+    volumes:
+      - miniodata:/data
+
+volumes:
+  pgdata:
+  miniodata:
