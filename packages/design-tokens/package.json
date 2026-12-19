@@ -1,0 +1,34 @@
+{
+  "name": "@sarfaesi/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SARFAESI ONE brand tokens (colours, type, spacing) as TS, CSS variables and a Tailwind v4 theme.",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./theme.css": "./dist/theme.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup && node scripts-build-css.mjs",
+    "dev": "tsup --watch",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "tsup": "^9.0.0",
+    "vitest": "^5.1.2"
+  }
+}
