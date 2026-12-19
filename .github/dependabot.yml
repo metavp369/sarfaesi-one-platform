@@ -9,6 +9,9 @@ updates:
       # Pinned to 6.x until typescript-eslint and eslint-config-next support TypeScript 7.
       - dependency-name: typescript
         update-types: ['version-update:semver-major']
+      # Tracks the Node 22 runtime in .nvmrc; bump together with Node.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
       nestjs:
         patterns: ['@nestjs/*']
