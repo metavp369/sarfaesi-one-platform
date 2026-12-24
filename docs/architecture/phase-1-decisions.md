@@ -80,3 +80,37 @@ is a view. Every important value can cite `provenance.field_evidence`.
   locally.
 - Domain events carry ids, not personal data.
 - Production borrower data never enters development or test (seed data is synthetic).
+
+## ADR-025 Every source connector ships blocked until we hold permission to collect
+
+- A connector runs only when its descriptor says `policy: 'permitted'` or records a
+  `permissionReference` (agreement id, letter date), **and** its id is listed in
+  `INGESTION_ENABLED_CONNECTORS`. The environment alone cannot switch on a source whose
+  terms forbid collection; a blocked attempt still writes a `connector_runs` row.
+- BAANKNET (PSB Alliance) and Bank of Baroda terms forbid storing or reusing their content
+  without written consent; SBI, Canara and Union Bank terms are not yet reviewed. All five
+  ship blocked. Tests use synthetic fixtures only; no captures of real listings are kept.
+- The HTTP client is polite by construction: robots.txt, per-host interval and crawl delay,
+  page budget per run, stops on 401/403, identifies itself with a contact URL.
+
+## ADR-026 Ingestion never merges or publishes on its own
+
+- Each listing and each document is stored once by SHA-256 (`provenance.source_records`).
+  Every field written to an asset or auction version cites its source and method in
+  `field_evidence`, with a confidence.
+- Precedence when sources disagree: manual > portal API > rules over notice text > AI. A
+  disagreement on a price, date or status opens a `review_flags` row instead of a silent pick.
+- New assets are drafts. Suspected duplicates (trigram address similarity, PIN, survey
+  number, area) go to `asset_match_candidates` as `pending`; only a person merges.
+- Auction changes append a version (the table rejects updates); a listing missing from two
+  complete runs is marked removed and flagged, never treated as sold or cancelled.
+- Borrower identity is removed from addresses and from the stored raw listing before
+  anything is written; AI input goes through `redactPii`.
+
+## ADR-027 Claude for notice extraction, behind the AI port
+
+- `AI_DRIVER=anthropic` uses Claude (`claude-opus-5-5` by default) with structured output
+  validated by Zod, and server-side refusal fallback. Every AI value must quote its span; a
+  quote not found in the notice text cuts its confidence to 30%.
+- Text layer first (`unpdf`); pages with almost no text go to OCR (`OCR_DRIVER=textract`,
+  S3-backed). Both drivers default to `none`, so local runs and CI need no cloud account.

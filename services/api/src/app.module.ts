@@ -14,6 +14,7 @@ import { AuditModule } from './modules/audit/audit.module.js';
 import { HealthModule } from './modules/health/health.module.js';
 import { AuthGuard } from './modules/identity/auth.guard.js';
 import { IdentityModule } from './modules/identity/identity.module.js';
+import { IngestionModule } from './modules/ingestion/ingestion.module.js';
 import { PermissionsGuard } from './modules/permissions/permissions.guard.js';
 import { PermissionsModule } from './modules/permissions/permissions.module.js';
 
@@ -31,6 +32,7 @@ import { PermissionsModule } from './modules/permissions/permissions.module.js';
     PermissionsModule,
     IdentityModule,
     HealthModule,
+    IngestionModule,
   ],
   providers: [
     // Order matters: rate limit, then authenticate, then authorise.

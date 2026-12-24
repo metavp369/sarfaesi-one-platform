@@ -30,6 +30,11 @@ erDiagram
   AUCTION_EVENTS ||--|{ AUCTION_EVENT_VERSIONS : "immutable versions"
   SOURCE_RECORDS ||--o{ FIELD_EVIDENCE : supports
   SOURCE_RECORDS ||--o{ AUCTION_EVENT_VERSIONS : "cited by"
+  CONNECTOR_RUNS ||--o{ SOURCE_LISTINGS : saw
+  SOURCE_LISTINGS }o--o| ASSETS : describes
+  SOURCE_RECORDS ||--o| DOCUMENTS : "text and kind"
+  DOCUMENTS ||--o{ EXTRACTIONS : "rule or AI run"
+  SOURCE_LISTINGS ||--o{ REVIEW_FLAGS : raises
   USERS ||--o{ BORROWER_CASES : "owns (RLS)"
   BORROWER_CASES }o--o| ASSETS : "private link, one-way"
 ```
@@ -43,3 +48,16 @@ Rules enforced in the database, each covered by `database/test/integration`:
 - Verified or rejected evidence must name its reviewer.
 - Merged assets cannot be published; only `published` assets reach search.
 - Administrative audit events for sensitive reads must state a purpose.
+
+## `ingestion` schema (0010)
+
+| Table             | Holds                                                                                   |
+| ----------------- | --------------------------------------------------------------------------------------- |
+| `connector_runs`  | one row per run, blocked ones included: status, completeness, counts, errors            |
+| `source_listings` | each listing a connector has seen, its content hash, last sighting, misses, asset/event |
+| `documents`       | per stored file: scan result, how its text was read, classified kind                    |
+| `extractions`     | each rule or AI pass over a document, with model, fields and token use                  |
+| `review_flags`    | analyst queue: removed listings, conflicts, low confidence, rejected files, PII found   |
+
+- A listing is `removed` only after two consecutive complete runs miss it; partial runs never count.
+- One open flag per kind, listing, asset, event and field.
