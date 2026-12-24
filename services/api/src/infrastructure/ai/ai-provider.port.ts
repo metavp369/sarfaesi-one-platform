@@ -23,6 +23,8 @@ export interface DocumentInput {
   text: string;
   language?: 'en' | 'hi' | 'mr';
   pageCount?: number;
+  /** Redacted text per page, when page numbers matter for evidence. */
+  pages?: string[];
 }
 
 export interface Citation {
@@ -45,6 +47,11 @@ export interface ExtractedField {
 
 export interface ExtractResult {
   fields: ExtractedField[];
+  /** Providers that classify while extracting report it here, saving a call. */
+  documentKind?: DocumentKind;
+  documentKindConfidence?: number;
+  /** Distinct properties the document offers; >1 means fields need a person to split them. */
+  propertyCount?: number;
 }
 
 export interface NoticeInput extends DocumentInput {

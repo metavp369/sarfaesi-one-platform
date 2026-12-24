@@ -1,0 +1,96 @@
+{
+  "data": {
+    "total": 2,
+    "data": [
+      {
+        "_index": "psba_auction_property",
+        "_id": "900001",
+        "_score": null,
+        "_source": {
+          "auctionId": 900001,
+          "auctionFrom": "2027-01-15T05:30:00.000Z",
+          "auctionTo": "2027-01-15T07:30:00.000Z",
+          "auctionVerifiedOn": "2026-12-01T10:00:00.000Z",
+          "auctionExtendedTo": "2027-01-15T07:30:00.000Z",
+          "auctionBranch": "PUNE CAMP BRANCH",
+          "checkerName": "TEST OFFICER",
+          "checkerDesignation": "CHIEF MANAGER",
+          "emd": "550000.00000",
+          "emdStart": "2026-12-01T10:00:00.000Z",
+          "emdEnd": "2027-01-14T11:30:00.000Z",
+          "reservePrice": 5500000,
+          "incrementPrice": 50000,
+          "inspectionStart": "2027-01-08T05:30:00.000Z",
+          "inspectionEnd": "2027-01-08T10:30:00.000Z",
+          "inspectionName": "INSPECTION CONTACT",
+          "inspectionMobileNo": "9000000001",
+          "auctionStatus": 1,
+          "propertyDetailId": 700001,
+          "propertyUniqueId": "TESTBANKPROP001",
+          "customerId": "100000001",
+          "pincode": "411001",
+          "cityName": "Pune",
+          "stateName": "Maharashtra",
+          "districtName": "Pune",
+          "locality": "Camp",
+          "address": "Flat No. 302, Third Floor, Sunrise Residency, Survey No. 45/2, Camp, Pune 411001, admeasuring 950 sq ft carpet area, standing in the name of Mr. Test Borrower S/o Test Parent",
+          "propertyPossessionType": "Symbolic",
+          "propertyType": "Residential",
+          "propertySubType": "Flat",
+          "typeOfAction": "Under SARFAESI",
+          "borrowerName": "TEST BORROWER",
+          "borrowerAddress": "1 Example Street, Pune",
+          "propertyBankName": "Example Public Sector Bank",
+          "propertyBranchName": "PUNE CAMP BRANCH",
+          "auctionDocuments": [
+            {
+              "size": 1200,
+              "filename": "SALE NOTICE 900001.pdf",
+              "filepath": "Production/Application-Documents/Generic-Instance/Auction/Auctioneer/auction-document/1/900001/1.pdf",
+              "description": "SALE NOTICE"
+            }
+          ],
+          "propertyMedia": [],
+          "carpetAreaSqft": null,
+          "builtupAreaSqft": null,
+          "measurementAbb": null,
+          "propertyHeading": "Flat for sale in Pune",
+          "isFavourite": false,
+          "cta": { "text": "lbl.join.auction", "redirect": true, "id": 2 }
+        },
+        "sort": [1799990000000]
+      },
+      {
+        "_index": "psba_auction_property",
+        "_id": "900002",
+        "_score": null,
+        "_source": {
+          "auctionId": 900002,
+          "auctionFrom": "2027-01-20T06:00:00.000Z",
+          "auctionTo": "2027-01-20T08:00:00.000Z",
+          "auctionExtendedTo": "2027-01-20T08:00:00.000Z",
+          "emd": "120000.00000",
+          "emdEnd": "2027-01-19T11:30:00.000Z",
+          "reservePrice": 1200000,
+          "incrementPrice": 10000,
+          "auctionStatus": 1,
+          "propertyDetailId": 700002,
+          "pincode": "422001",
+          "cityName": "Nashik",
+          "stateName": "Maharashtra",
+          "districtName": "Nashik",
+          "address": "Open plot, Gat No. 118, Village Example, Nashik 422001, area 2 acres",
+          "propertyPossessionType": "Physical",
+          "propertyType": "Agricultural",
+          "propertySubType": "Agricultural Land",
+          "borrowerName": "ANOTHER TEST BORROWER",
+          "propertyBankName": "Example Public Sector Bank",
+          "propertyBranchName": "NASHIK MAIN",
+          "auctionDocuments": [],
+          "propertyHeading": "Agricultural Land for sale in Nashik"
+        },
+        "sort": [1799990000001]
+      }
+    ]
+  }
+}

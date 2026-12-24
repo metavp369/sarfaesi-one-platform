@@ -61,6 +61,32 @@ export const envSchema = z
     AWS_REGION: z.string().default('ap-south-1'),
     SQS_QUEUE_URL: z.string().optional(),
     PRIVACY_NOTICE_VERSION: z.string().default('2026-12'),
+
+    /** AI provider for document classification and extraction (ADR-010). */
+    AI_DRIVER: z.enum(['none', 'anthropic']).default('none'),
+    AI_MODEL: z.string().default('claude-opus-5-5'),
+
+    /**
+     * Connectors an operator has switched on, comma separated (e.g. "auction-platforms/baanknet").
+     * A connector also needs recorded permission in code before it can run; see integrations/registry.ts.
+     */
+    INGESTION_ENABLED_CONNECTORS: z
+      .string()
+      .default('')
+      .transform(
+        (s) =>
+          new Set(
+            s
+              .split(',')
+              .map((c) => c.trim())
+              .filter(Boolean),
+          ),
+      ),
+    DOCUMENT_STORE_DRIVER: z.enum(['local', 's3']).default('local'),
+    DOCUMENT_STORE_DIR: z.string().default('.data/source-documents'),
+    SOURCE_DOCUMENTS_BUCKET: z.string().optional(),
+    SOURCE_DOCUMENTS_KMS_KEY_ID: z.string().optional(),
+    OCR_DRIVER: z.enum(['none', 'textract']).default('none'),
   })
   .superRefine((env, ctx) => {
     const strict = env.NODE_ENV === 'production' || env.NODE_ENV === 'staging';
@@ -76,6 +102,30 @@ export const envSchema = z
         code: 'custom',
         path: ['SMS_DRIVER'],
         message: 'A real SMS provider is required in staging or production',
+      });
+    }
+    if (strict && env.DOCUMENT_STORE_DRIVER === 'local') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['DOCUMENT_STORE_DRIVER'],
+        message: 'Source documents must go to S3 in staging or production',
+      });
+    }
+    if (
+      (env.DOCUMENT_STORE_DRIVER === 's3' || env.OCR_DRIVER === 'textract') &&
+      !env.SOURCE_DOCUMENTS_BUCKET
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['SOURCE_DOCUMENTS_BUCKET'],
+        message: 'SOURCE_DOCUMENTS_BUCKET is required for S3 storage and Textract OCR',
+      });
+    }
+    if (env.OCR_DRIVER === 'textract' && env.DOCUMENT_STORE_DRIVER !== 's3') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['OCR_DRIVER'],
+        message: 'Textract reads PDFs from S3, so it needs DOCUMENT_STORE_DRIVER=s3',
       });
     }
     if (env.QUEUE_DRIVER === 'sqs' && !env.SQS_QUEUE_URL) {

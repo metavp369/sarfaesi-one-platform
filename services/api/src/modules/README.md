@@ -12,7 +12,8 @@ through each other's tables.
 | `audit`                                                                | Phase 1             | append-only audit log                                            |
 | `health`                                                               | Phase 1             | liveness and dependency checks                                   |
 | `assets`, `auctions`, `asset-verification`                             | Phase 2             | asset master, auction history, review queue (schema is in place) |
-| `integrations`, `property-intelligence`                                | Phase 3             | source connectors, OCR, extraction, reports                      |
+| `integrations`, `ingestion`                                            | Phase 3 (in review) | source connectors, document store, OCR, extraction, change watch |
+| `property-intelligence`                                                | Phase 3             | reports                                                          |
 | `subscriptions`, `payments`, `notifications`                           | Phase 4             | plans, payment ledger, multi-channel notifications               |
 | `borrowers`, `borrower-cases`, `borrower-documents`, `legal-knowledge` | Borrower module     | private borrower boundary (schema + RLS in place)                |
 | `professionals`, `assignments`, `appointments`                         | Professional module |                                                                  |

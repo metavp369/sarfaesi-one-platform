@@ -23,10 +23,12 @@ export async function setupTestDatabase() {
   const root = new pg.Client({ connectionString: adminUrl });
   await root.connect();
   await root.query(`CREATE DATABASE ${name}`);
+  // Test files run in parallel, so two can race to create the shared role.
   await root.query(`DO $$ BEGIN
       IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${APP_ROLE}') THEN
         CREATE ROLE ${APP_ROLE} LOGIN PASSWORD '${APP_PASSWORD}';
       END IF;
+    EXCEPTION WHEN duplicate_object OR unique_violation THEN NULL;
     END $$`);
   await root.end();
 
